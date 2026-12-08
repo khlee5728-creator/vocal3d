@@ -10,3 +10,12 @@ exams/
 .claude/
 Thumbs.db
 .DS_Store
+
+# Working files kept on this computer only
+archive/
+local/
+tools/out/
+tools/.cache/
+__pycache__/
+assets/v3d-blender/*_draco.glb
+_v3d_rec.html

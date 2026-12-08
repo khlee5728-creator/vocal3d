@@ -29,6 +29,10 @@ Add these to the address to open a particular screen:
 - Built as a single HTML file with [three.js](https://threejs.org/) loaded from a CDN. The hair, clothes, ears and accessories are a separate model file (`assets/v3d-blender/`, made with Blender scripts); if it cannot be loaded, the page falls back to a simpler look drawn in code.
 - To open a downloaded copy by double-clicking `index.html`, keep the `.glb.js` file next to the `.glb` file: browsers do not let a local page read the `.glb` directly.
 
+## For maintainers
+
+The scripts that rebuild the character model (Blender) and check the page are in [`tools/`](tools/README.md).
+
 ## License
 
 Free for classroom and personal use. The code and the 3D model are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); the character, badge and result artwork (`assets/badges/`, `assets/host/`, `assets/results/`) is not licensed for reuse. See [LICENSE.md](LICENSE.md).
