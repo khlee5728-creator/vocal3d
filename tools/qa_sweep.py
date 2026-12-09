@@ -9,7 +9,7 @@ import websockets
 from _common import OUT, CACHE, CHROME, BASE
 
 PORT = 9362
-VP = {"desktop": (1280, 800, 1, False), "laptop": (1366, 650, 1, False), "embed": (1100, 560, 1, False), "tablet": (768, 1024, 2, True),
+VP = {"desktop": (1280, 800, 1, False), "laptop": (1366, 650, 1, False), "embed": (893, 588, 1, False), "tablet": (768, 1024, 2, True),
       "phone": (390, 844, 2, True), "phoneL": (844, 390, 2, True), "small": (360, 640, 2, True)}
 want = sys.argv[1].split(",") if len(sys.argv) > 1 and sys.argv[1] else list(VP)
 query = sys.argv[2] if len(sys.argv) > 2 else ""

@@ -311,7 +311,8 @@
   }
   /* 넓지만 낮은 창(노트북 · 강의 슬라이드 안): 긴 목록이 한 화면에 안 들어가므로 탭으로 나눈 배치를 쓴다. 모형 영역이 크니 그 위의 기호·설명은 조금 키운다 */
   @media (min-width: 861px) and (max-height: 860px) {
-    .snow { left: 18px; top: 14px; column-gap: 14px; } .snow .sym { font-size: 52px; min-width: 40px; } .snow .desc { font-size: 11px; } .snow .word { font-size: 17px; margin-top: 3px; }
+    .snow { left: 18px; top: 14px; column-gap: 14px; max-width: calc(50% - 80px); align-items: start; } .snow .sym { font-size: 52px; min-width: 40px; }      /* 폭을 모형 칸의 절반 안쪽으로: 칸이 좁으면(슬라이드 안 893×588) 설명 줄이 머리카락 밑으로 들어가므로 줄을 바꿔 왼쪽에 머물게 한다 */
+    .snow .desc { font-size: 11px; } .snow .word { font-size: 17px; margin-top: 3px; }
     .wrap:not(.game) .voice { left: 18px; top: 96px; font-size: 10px; } .wrap:not(.game) .voice b { font-size: 12.5px; }
   }
 </style>
@@ -1515,6 +1516,7 @@ function placeNow() { const on = MQC.matches && !$('wrap').classList.contains('g
 function setTab(t) { $('panel').dataset.tab = t; $('panel').scrollTop = 0;
   document.querySelectorAll('#tabs .btn').forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
 document.querySelectorAll('#tabs .btn').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+{ const t = { consonants: 'cons', vowels: 'vows', view: 'view' }[new URLSearchParams(location.search).get('tab')]; if (t) setTab(t); }      // 주소 옵션 ?tab=vowels|view: 탭 배치에서 먼저 열 탭(모음을 다루는 강의 슬라이드처럼). 넓은 배치에서는 목록이 다 보이므로 달라지는 것이 없다
 function setMode(m) {
   const practice = m === 'practice'; document.querySelectorAll('.mode .btn').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
   $('wrap').classList.toggle('game', practice); $('ghud').hidden = $('gtools').hidden = !practice;

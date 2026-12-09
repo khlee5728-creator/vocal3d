@@ -18,6 +18,7 @@ Add these to the address to open a particular screen:
 | `mode` | `practice` | `?mode=practice` |
 | `level` | `place` `manner` `voicing` `vowels` `mixed` | `?mode=practice&level=voicing` |
 | `game` | `classic` `time` `survival` | `?mode=practice&game=time` |
+| `tab` | `consonants` `vowels` `view` | `?tab=vowels` |
 | `s` | a sound symbol, to open Explore on that sound | `?s=k` |
 
 ## Notes
