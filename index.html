@@ -6,6 +6,7 @@
 <title>Articulation in 3D</title>
 <meta name="description" content="See how English consonants and vowels are made in an interactive 3D model of the vocal tract, then test yourself. 영어 자음과 모음이 만들어지는 모습을 3D로 보고 퀴즈로 확인하세요." />
 <link rel="canonical" href="https://khlee5728-creator.github.io/vocal3d/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231c1a17'/%3E%3Ctext x='16' y='23.5' font-family='Georgia,serif' font-size='25' text-anchor='middle' fill='%23faf8f3'%3E%C9%99%3C/text%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Articulation in 3D" />
 <meta property="og:title" content="Articulation in 3D: see how English sounds are made" />
@@ -27,7 +28,9 @@
   .stage { position: relative; min-height: 0; background: radial-gradient(circle at 42% 42%, #fffdf9 0%, #f4efe5 78%, #ece5d8 100%); }
   #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
   .loading { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font: 600 10.5px 'Space Grotesk'; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: var(--muted); text-align: center; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }      /* 첫 방문에 모형을 준비하는 동안만 보인다. 안 보일 때는 화면 읽기 프로그램도 읽지 않게 visibility까지 끈다 */
-  .loading.on { opacity: 1; visibility: visible; transition: opacity 0.25s ease; } .loading i { display: block; width: 132px; height: 1px; margin: 11px auto 0; background: var(--line); overflow: hidden; }
+  .loading.on { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+  /* 쪽이 열리자마자 건 상태(pre): 0.9초 뒤 스스로 나타난다. 첫 방문에는 스크립트가 장면을 짓느라 1–2초 멈추는데, 이 나타남은 그 멈춤과 따로 돌아(합성 단계의 투명도 변화) 멈춘 동안에도 알림이 보인다. 금방 열리는 재방문에서는 나타나기 전에 스크립트가 걷어 낸다 */
+  @keyframes v3dLoadIn { to { opacity: 1; } } .loading.pre { visibility: visible; will-change: opacity; animation: v3dLoadIn 0.25s ease 0.9s forwards; } .loading i { display: block; width: 132px; height: 1px; margin: 11px auto 0; background: var(--line); overflow: hidden; }
   .loading b { display: block; height: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.3s ease; }
   #view:active { cursor: grabbing; }
   .tag { position: absolute; font: 600 10px 'Space Grotesk'; letter-spacing: 0.16em; color: var(--ink); white-space: nowrap;
@@ -85,8 +88,8 @@
   .grp { margin-top: 14px; }
   .grp .lab { font: 600 10px 'Space Grotesk'; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 5px; }
   .row { display: grid; grid-template-columns: 96px 1fr; align-items: center; border-top: 1px solid var(--line); padding: 3px 0; }
-  .keys { display: flex; flex-wrap: wrap; gap: 3px; }
-  .key { font: 400 18px/1 'Lora'; min-width: 34px; height: 32px; padding: 0 6px; background: none; border: 1px solid transparent; border-radius: 3px; color: var(--ink); cursor: pointer; transition: background-color 0.12s, border-color 0.12s, color 0.12s; }
+  .keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }      /* 한 줄에 일곱 칸: 치경음 일곱이 한 줄에 놓인다 */
+  .key { font: 400 18px/1 'Lora'; min-width: 0; width: 100%; height: 32px; padding: 0; background: none; border: 1px solid transparent; border-radius: 3px; color: var(--ink); cursor: pointer; transition: background-color 0.12s, border-color 0.12s, color 0.12s; }
   .key:hover { border-color: var(--muted); }
   .key.on { border-color: var(--accent); background: var(--accent); color: var(--paper); }
   .qhelp { font: 400 14px/1.5 'Lora', 'Noto Serif KR'; color: var(--body); margin: 10px 0 10px; }
@@ -258,7 +261,7 @@
   /* 손가락으로 누르는 화면: 단추·미닫이·색 고르기를 키운다 */
   @media (pointer: coarse) {
     .btn { height: 36px; } .btn.icon { width: 36px; } .btn.big { height: 46px; } .seg { height: 36px; } .btn.quiet { height: auto; padding: 10px 0; }
-    .key { min-width: 38px; height: 38px; } input[type=range] { height: 36px; } input[type=range]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -10px; } input[type=range]::-moz-range-thumb { width: 18px; height: 18px; }
+    .key { height: 38px; } input[type=range] { height: 36px; } input[type=range]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -10px; } input[type=range]::-moz-range-thumb { width: 18px; height: 18px; }
     .sw { width: 30px; height: 30px; } .qsw .btn { height: 34px; padding: 0 10px; } .qsw { gap: 9px; }
   }
   @media (pointer: coarse) and (max-width: 960px) { #gRank { width: 36px; } }
@@ -280,9 +283,9 @@
   .snow .sym { font: 400 38px/1 'Lora'; min-width: 30px; text-align: center; }
   .snow .desc { font: 600 9.5px/1.45 'Space Grotesk'; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .snow .word { font: italic 400 14px/1.2 'Lora'; color: var(--body); margin-top: 2px; }
-  @media (max-width: 860px), (max-height: 520px) {
+  @media (max-width: 860px), (max-height: 860px) {
     .modebar { width: auto; right: 12px; top: 10px; background: var(--paper); }
-    .wrap:not(.game) .hint { display: none; } .wrap:not(.game) .snow { display: grid; }
+    .wrap:not(.game) .hint { display: none; } .wrap:not(.game) .snow { display: grid; } .wrap:not(.game) .panel .nowmain { display: none; }      /* 스크립트가 기호·설명을 모형 위로 옮기기 전(불러오는 동안)에는 칸 안에서 잠깐 보였다가 자리를 옮기지 않게 숨겨 둔다 */
     /* 성대 표시는 기호·설명 아래 왼쪽 줄로 옮기고 한 낱말로 줄인다: 오른쪽은 모형이 다 쓴다 */
     .wrap:not(.game) .voice { left: 12px; right: auto; top: 78px; bottom: auto; text-align: left; padding: 5px 8px; font-size: 9px; letter-spacing: 0.14em; } .wrap:not(.game) .voice b { font-size: 11px; letter-spacing: 0.12em; margin-top: 2px; } .wrap:not(.game) .voice b span { display: none; }
     .panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: start; padding: 10px 14px 14px; overscroll-behavior: contain; }
@@ -302,9 +305,14 @@
     .wrap:not(.game) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) min(56vh, 432px); grid-template-rows: minmax(0, 1fr) min(56dvh, 432px); }
     .panel { border-left: 0; border-top: 1px solid var(--line); }
   }
-  @media (max-width: 860px) and (orientation: landscape), (max-height: 520px) {
+  @media (max-width: 860px) and (orientation: landscape), (min-width: 861px) and (max-height: 860px) {
     .wrap:not(.game) { grid-template-columns: minmax(0, 1fr) clamp(300px, 44vw, 372px); grid-template-rows: minmax(0, 1fr); }
     .panel { padding-top: 54px; }      /* 오른쪽 위의 모드 전환 버튼 자리 */
+  }
+  /* 넓지만 낮은 창(노트북 · 강의 슬라이드 안): 긴 목록이 한 화면에 안 들어가므로 탭으로 나눈 배치를 쓴다. 모형 영역이 크니 그 위의 기호·설명은 조금 키운다 */
+  @media (min-width: 861px) and (max-height: 860px) {
+    .snow { left: 18px; top: 14px; column-gap: 14px; } .snow .sym { font-size: 52px; min-width: 40px; } .snow .desc { font-size: 11px; } .snow .word { font-size: 17px; margin-top: 3px; }
+    .wrap:not(.game) .voice { left: 18px; top: 96px; font-size: 10px; } .wrap:not(.game) .voice b { font-size: 12.5px; }
   }
 </style>
 <script type="importmap">
@@ -316,13 +324,20 @@
 <div class="wrap" id="wrap">
   <div class="stage" id="stage">
     <canvas id="view"></canvas>
-    <div class="loading" id="loading" role="status"><span>Loading the model</span><i><b></b></i></div>
+    <div class="loading pre" id="loading" role="status"><span>Loading the model</span><i><b></b></i></div>
+<script>
+/* 모형을 띄우지 못한 때(스크립트를 못 읽었거나 실행 중 오류): '불러오는 중'이 끝없이 떠 있지 않게 문구를 바꾼다. 첫 그림이 나온 뒤에는(pre가 걷힌 뒤) 아무 일도 하지 않는다 */
+(function () { var l = document.getElementById('loading');
+  function f(e) { if (!l.classList.contains('pre') || (e.type === 'error' && !(e instanceof ErrorEvent) && !(e.target && e.target.tagName === 'SCRIPT'))) return;
+    l.classList.remove('pre'); l.classList.add('on'); l.querySelector('span').textContent = 'The model could not start · try reloading'; l.querySelector('i').style.display = 'none'; }
+  addEventListener('error', f, true); addEventListener('unhandledrejection', f); })();
+</script>
     <div class="hint">ARTICULATION IN 3D<span>Drag to rotate · scroll to zoom</span></div>
     <div class="snow" id="snow"></div>
     <div class="front"><div class="cap">FRONT VIEW</div></div>
     <div class="bubble" id="bubble" aria-live="polite"><svg class="tail ts" viewBox="0 0 40 20" preserveAspectRatio="none" aria-hidden="true"><path class="f" d="M40 3C27 4.5 11 9.5 1.2 17.2 12.5 17 27 16.4 40 15.5Z"/><path class="s" vector-effect="non-scaling-stroke" d="M38.2 3.3C26 5 11 9.8 1.2 17.2 12 17 25.6 16.5 38.2 15.6"/></svg><i class="bi"></i><span id="bubbleT"></span></div>
     <div class="host" id="host" hidden><img id="hostImg" alt="" title="AI-generated illustration"></div>
-    <div class="voice">VOCAL CORDS<b id="voiceLab">VOICELESS</b></div>
+    <div class="voice">VOCAL CORDS<b id="voiceLab">VOICED</b></div>
     <!-- Practice: 위쪽 점수 띠 -->
     <div class="ghud" id="ghud" hidden>
       <button class="btn chip" id="gSetup" title="Change the game or the level"><span id="gSetupT"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.2l4 4 4-4"/></svg></button>
@@ -605,6 +620,7 @@ const HAIR_GLSL = `
     float gapD = smoothstep(-0.3, 0.7, sin(4.0 * thh + 0.8) + 0.5 * sin(9.0 * thh + 2.0));      // 틈은 군데군데만 깊다(다발마다 똑같이 파이면 레이스처럼 보인다)
     yH += 1.4 * sin(7.0 * thh + 1.3) + fr * (0.9 * sin(lu + 0.6) + 0.5 * (ls - 0.6) - (0.6 + 3.2 * gapD) * (1.0 - smoothstep(0.0, 0.4, ls))); }      // 끝선: 다발 끝은 고르고 다발 사이에만 얕은 틈(가닥마다 뾰족하게 자르면 빗살처럼 보이고 움직일 때 자글거린다). 정수 진동수라 뒤통수에서도 이어진다
   float hv = 0.5 - (yH - vF.y - 1.5) / 14.0, fwH = max(fwidth(hv), 1e-4), cov = 1.0 - smoothstep(0.5 - fwH - 0.2, 0.5 + fwH, hv);`;
+const SKIN_PULL = (v => isFinite(v) ? v : 10)(parseFloat(new URLSearchParams(location.search).get('spull')));
 function hook(m, kind) {      // kind: skin(입술 색 + 부드러운 구멍) · skinCut(구멍만) · hair · hairIn(안쪽 면: 가닥 무늬, 끝선은 또렷하게) · hairCut
   const isHair = kind.startsWith('hair'), soft = !kind.endsWith('Cut') && kind !== 'hairIn', strands = kind === 'hair' || kind === 'hairIn';
   m.customProgramCacheKey = () => 'v3d-' + kind;
@@ -612,6 +628,9 @@ function hook(m, kind) {      // kind: skin(입술 색 + 부드러운 구멍) ·
     Object.assign(sh.uniforms, LIPU);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float ysvg; ' + (isHair ? 'attribute float ha; attribute float hz; ' : '') + 'varying vec4 vF;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvF = ' + (isHair ? 'vec4(ha, ysvg, hz, 0.0);' : 'vec4(ysvg, position.z, position.x, 0.0);'));
+    /* 살갗 안쪽 면은 깊이만 눈 쪽으로 SKIN_PULL만큼 당겨 그린다(화면 위 자리는 그대로): 머리카락의 안쪽 면이 정수리에서 살갗 밑으로 살짝 파고든 자리가, 머리를 잘랐을 때 속에서 검은 티로 보이지 않게.
+       머리 윗부분(이마 위, ysvg 40 미만)만 당긴다: 코·입술처럼 얇은 곳까지 당기면 안쪽 면이 겉면을 이겨 가장자리에 테가 생긴다 */
+    if (kind === 'skinCut') sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 mb = mvPosition; mb.xyz *= 1.0 - ' + SKIN_PULL.toFixed(1) + ' * (1.0 - smoothstep(-20.0, 40.0, ysvg)) / max(length(mb.xyz), 40.0); vec4 pb = projectionMatrix * mb; gl_Position.z = pb.z / pb.w * gl_Position.w; }');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vF; uniform vec3 uSun; uniform float uHL[64]; uniform vec4 uLipA; uniform vec4 uLipB; uniform vec3 uLipC; uniform vec3 uLipD; uniform float uJoy; uniform float uSad; uniform vec3 uBrow;' + (kind === 'skin' ? NOISE_GLSL : ''))
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (kind === 'skin' ? '  { vec3 sp = vec3(vF.z, vF.x, vF.y); float fw = length(fwidth(sp)), bh = (1.0 - smoothstep(0.45, 1.5, fw)) * 0.1 * vn(sp * 2.4) + lipM * (1.0 - smoothstep(0.8, 2.4, fw)) * 0.035 * sin(vF.y * 1.3 + 2.4 * vn(sp * 0.4));' + PERTURB_GLSL + ' }' : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + (isHair ? HAIR_GLSL + (strands ? STRAND_GLSL : '') + (kind === 'hairIn' ? '\n  diffuseColor.rgb *= mix(0.46, 0.68, smoothstep(yH - 130.0, yH - 8.0, vF.y));      // 안쪽 면은 깊이 들어갈수록 어둡다(머리에 가려진 그늘)' : '') : LIP_GLSL + (kind === 'skin' ? '\n  float browM = 0.0;' + SKIN_GLSL + '\n  diffuseColor.rgb = mix(diffuseColor.rgb, lipCol, lipM);' : ''))
@@ -1371,7 +1390,9 @@ function say(kind) {      // 말풍선: 종류에 따라 모양이 다르다(ok 
   const mid = h.offsetTop + h.offsetHeight * 0.44, fr = frontEl, beside = mid > fr.offsetTop - 44 && mid < fr.offsetTop + fr.offsetHeight + 26;      // 정면 상자와 같은 높이에 뜨면 상자를 넘지 않게 폭을 줄인다
   $('bubbleT').textContent = text; b.className = 'bubble hs k-' + kind; b.style.setProperty('--tl', tl + 'px'); b.style.left = ''; b.style.right = Math.round(sw - h.offsetLeft + tl - 8) + 'px';
   b.style.maxWidth = Math.max(96, Math.min(sw < 600 ? 210 : 250, h.offsetLeft - tl - 8 - (beside ? fr.offsetLeft + fr.offsetWidth + 6 : 0))) + 'px';
-  b.style.bottom = Math.round(sh - mid - (b.offsetHeight / 2 - 8)) + 'px';      // 꼬리 끝이 그림 속 얼굴 높이에 오게(아래의 성대 표시와 겹치지 않게 조금 위로)
+  { let bot = Math.round(sh - mid - (b.offsetHeight / 2 - 8)); b.style.bottom = bot + 'px';      // 꼬리 끝이 그림 속 얼굴 높이에 오게(아래의 성대 표시와 겹치지 않게 조금 위로)
+    const vo = stage.querySelector('.voice'), q = vo.getBoundingClientRect(), p = b.getBoundingClientRect();      // 낮은 창에서는 진행 캐릭터가 작아져 말풍선이 성대 표시에 닿는다: 닿으면 그 위로 올린다
+    if (q.width && p.left < q.right && p.right > q.left && p.bottom > q.top - 6 && p.top < q.bottom) b.style.bottom = bot + Math.ceil(p.bottom - (q.top - 6)) + 'px'; }
   void b.offsetWidth; b.classList.add('on'); clearTimeout(bubbleT);
   bubbleT = setTimeout(() => { b.classList.remove('on'); b.classList.add('off'); if (!$('dock').hidden) host('think'); }, Math.max(1700, 900 + 55 * text.length));
 }
@@ -1488,7 +1509,7 @@ function endRound() {
   sfx(up ? 'unlock' : good ? 'win' : 'end'); if (good || up) { reactTo(true, true); confetti(); } say(up && RANKS[r1][2] ? 'unlock' : good || up ? 'win' : 'end');
 }
 /* 좁은 화면의 Explore: 기호·설명을 모형 위 왼쪽 구석으로 옮긴다(아래 칸의 자리를 글쇠에 내준다). 넓은 화면과 Practice에서는 오른쪽 칸의 제자리 */
-const MQC = matchMedia('(max-width: 860px), (max-height: 520px)');
+const MQC = matchMedia('(max-width: 860px), (max-height: 860px)');
 function placeNow() { const on = MQC.matches && !$('wrap').classList.contains('game'), home = on ? $('snow') : document.querySelector('.now');
   if ($('nowMain').parentNode !== home) home.insertBefore($('nowMain'), home.firstChild); }
 function setTab(t) { $('panel').dataset.tab = t; $('panel').scrollTop = 0;
@@ -1557,7 +1578,7 @@ function frameModel(w, h, hudH) {
 function resize() { placeNow(); const w = stage.clientWidth, h = stage.clientHeight, wrap = $('wrap'), game = wrap.classList.contains('game'), rew = wrap.classList.contains('rew'); if (!w || !h) return;
   if (w !== RW || h !== RH) { renderer.setSize(w, h, false); RW = w; RH = h; } camera.aspect = w / h;
   const sr = stage.getBoundingClientRect(), gh = $('ghud'), gt = $('gtools'), hudH = gh.hidden ? 0 : gh.offsetHeight, strip = !gt.hidden && gt.offsetWidth > w * 0.5 ? gt.offsetHeight : 0;      // strip: 도구가 가로 줄로 펼쳐져 있을 때의 높이
-  stage.style.setProperty('--hud-h', hudH + 'px'); stage.style.setProperty('--tv-h', strip + 'px'); stage.classList.toggle('tiny', h - hudH < 300 || w < 380);
+  stage.style.setProperty('--hud-h', hudH + 'px'); stage.style.setProperty('--tv-h', strip + 'px'); stage.classList.toggle('tiny', h - hudH < 300 || w < 440);
   INS_W = Math.min(208, Math.max(96, Math.round(w * 0.27)));
   { /* 무대가 낮으면 정면 인셋이 위쪽 점수 띠·도구 칸·안내 글·성대 표시와 겹치지 않을 만큼 줄인다(인셋과 같은 세로줄에 있는 것만 따진다. 여닫는 도구 줄은 잠깐 덮는 것이라 빼고 센다) */
     const fl = parseFloat(getComputedStyle(frontEl).left) || 16; let top = 0;
@@ -1875,7 +1896,7 @@ function openView() {      // 지금 장면의 셰이더를 준비하고, 끝나
   const tm = setTimeout(() => { if (g === openGen && shellHold) loadEl.classList.add('on'); }, 450);      // 금방 끝나면(두 번째 방문부터) 알림을 띄우지 않는다
   const blunt = !WARM || !PAR ? new Promise(r => { clearTimeout(tm); loadEl.classList.add('on'); loadBar(1); setTimeout(r, 90); }) : null;      // 미리 맡길 수 없는 브라우저: 첫 그림에서 멈추기 전에 알림부터 화면에 올린다
   return warming = warming.then(() => blunt || (g === openGen ? warmKick(warmDepth(), warmRT).then(() => warm(warmPairs([scene], true), loadBar)) : null)).then(() => { clearTimeout(tm); if (g !== openGen || !shellHold) return;
-    shellHold = false; BLST.shown = Math.round(performance.now() - BLST.t0); showCanvas(); afterDraw = () => loadEl.classList.remove('on'); });      // 알림은 첫 그림을 그린 다음에 내린다
+    shellHold = false; BLST.shown = Math.round(performance.now() - BLST.t0); showCanvas(); afterDraw = () => loadEl.classList.remove('on', 'pre'); });      // 알림은 첫 그림을 그린 다음에 내린다
 }
 { const u = window.__shellPre ? window.__shellPre.url : null; canvas.style.opacity = '0';
   if (u) { BLST.state = 'loading';      // 파일이 금방 오면 코드로 그린 모습을 거치지 않고 바로 새 모습으로 연다

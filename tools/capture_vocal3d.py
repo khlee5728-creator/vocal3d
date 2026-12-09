@@ -35,13 +35,13 @@ async def main(name, w, h, dpr, query, js, wait=2.5):
                     if msg.get("id") == mid:
                         if "error" in msg: raise RuntimeError(msg["error"])
                         return msg.get("result", {})
-            await send("Page.enable"); await send("Runtime.enable")
+            await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable"); await send("Network.setCacheDisabled", cacheDisabled=True)      # 고친 파일을 바로 읽는다
             await send("Emulation.setDeviceMetricsOverride", width=w, height=h, deviceScaleFactor=dpr, mobile=False)
             await send("Page.navigate", url=BASE + query); await asyncio.sleep(5.0)
             await send("Runtime.evaluate", expression="document.fonts.ready.then(()=>1)", awaitPromise=True)
             if js:
                 r = await send("Runtime.evaluate", expression=js, awaitPromise=True, returnByValue=True)
-                print("js:", r.get("result", {}).get("value")); await asyncio.sleep(wait)
+                sys.stdout.buffer.write(("js: " + str(r.get("result", {}).get("value")) + "\n").encode("utf-8", "replace")); await asyncio.sleep(wait)
             r = await send("Page.captureScreenshot", format="png")
             (OUT / f"v3d_{name}.png").write_bytes(base64.b64decode(r["data"])); print("saved", OUT / f"v3d_{name}.png")
     finally:

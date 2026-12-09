@@ -6,6 +6,7 @@ Comments inside the scripts are in Korean.
 ## Requirements
 
 - Python 3 with `websockets` (`pip install websockets`) and Google Chrome: the checking tools drive a headless Chrome.
+  A served page is read without the browser cache, so an edit shows on the next run.
 - [Blender](https://www.blender.org/) 5.x, only for rebuilding the model.
 - A local server for the repository folder while a tool runs:
 
@@ -51,6 +52,8 @@ With the files in this repository, steps 1 to 3 reproduce `host_look26.glb` byte
 | `cap_acc.py <prefix> <query> [views]` | Screenshots of looks and accessories from set angles, whole or cut (`front`, `q`, `side`, `back`, `xq`, `cutq`, …) |
 | `cap_shell.py <file.glb> <prefix>` | Screenshots of one model file from nine angles |
 | `capture_vocal3d.py NAME W H DPR "QUERY"` | One screenshot at a given size (the share preview image `assets/og.jpg` was made this way) |
+| `qa_sweep.py [viewports] [query]` | Walks through the page at seven window sizes (desktop, laptop, slide embed, tablet, phone upright and sideways, small phone): every sound, the views, Practice from lobby to result. Reports script errors, page overflow, controls off screen, cut-off text, small touch targets and overlapping boxes; exit code 1 if anything is found |
+| `cap_sounds.py [side\|q\|front\|xq] [query]` | One picture per sound, gathered into contact sheets, for checking every articulation by eye (needs Pillow) |
 | `file_open_test.py <out.png>` | Opens `index.html` as a local file, as a double-click does |
 | `perf_test.py [gpu\|soft] [query]` | Download size, time to first picture on throttled connections, cost of one frame |
 | `cold_profile.py [query]` | First visit with an empty cache: long tasks on the main thread, shader programs prepared |
@@ -67,3 +70,4 @@ Output goes to `tools/out/`; the tools' own Chrome profiles are in `tools/.cache
 | `?look=a,b,c` | Preview hair colour, jacket colour and accessory without touching saved progress |
 | `?sdelay=3000` | Pretend the model file arrives late (milliseconds) |
 | `?warm=0` · `?par=0` | Prepare shaders the old way, on the first picture (for comparison) |
+| `?spull=0` | Turn off the depth pull on the inside of the scalp (default 10); shows the hair marks it hides in the cut view |
